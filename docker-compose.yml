@@ -1,0 +1,17 @@
+services:
+  janus:
+    build: .
+    container_name: janus-gateway
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - janus-config:/usr/local/etc/janus
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8088/janus/info"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  janus-config:
